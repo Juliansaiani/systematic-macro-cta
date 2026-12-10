@@ -44,7 +44,7 @@ def verify_reference(actual: pd.DataFrame, expected: pd.DataFrame, tolerance: fl
 
 
 def generate_figures(series_dict: dict, crisis_df: pd.DataFrame, output_dir: Path) -> None:
-    """Export 2-panel Crisis Alpha summary figure and 3-panel crisis trajectory figure."""
+    """Export performance comparisons for selected market episodes and the full sample."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -134,7 +134,7 @@ def generate_figures(series_dict: dict, crisis_df: pd.DataFrame, output_dir: Pat
 
     handles, names = ax2.get_legend_handles_labels()
     fig.legend(handles, names, loc="upper center", ncol=3, frameon=True, facecolor="white", edgecolor="#cccccc", fontsize=9.5, bbox_to_anchor=(0.5, -0.02))
-    fig.suptitle("Systematic Macro CTA Trend: Convex Crisis Alpha & Tail-Risk Protection", fontsize=14, fontweight="bold", y=1.02)
+    fig.suptitle("Multi-Asset Trend Following: Performance Across Market Regimes", fontsize=14, fontweight="bold", y=1.02)
     fig.tight_layout()
     output_dir.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_dir / "overview.png", dpi=160, bbox_inches="tight")
@@ -178,7 +178,7 @@ def generate_figures(series_dict: dict, crisis_df: pd.DataFrame, output_dir: Pat
         ax_c.grid(alpha=0.25, linestyle=":")
         ax_c.spines[["top", "right"]].set_visible(False)
 
-    fig_crises.suptitle("Crisis Alpha Dynamics: Daily Cumulative Performance During Market Drawdowns", fontsize=13, fontweight="bold", y=1.02)
+    fig_crises.suptitle("Multi-Asset Trend Following: Selected Market Episodes", fontsize=13, fontweight="bold", y=1.02)
     fig_crises.tight_layout()
     fig_crises.savefig(output_dir / "crisis_episodes.png", dpi=160, bbox_inches="tight")
     plt.close(fig_crises)
